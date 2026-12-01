@@ -67,6 +67,12 @@ th{background:var(--navy);color:var(--white);font-weight:700}
 td:nth-child(n+2),th:nth-child(n+2){text-align:center;font-weight:700}
 td:nth-child(3){background:var(--mint);color:#0a8f7c}
 blockquote{border-left:4px solid var(--teal);padding:.2rem 0 .2rem 1.1rem;font-weight:600;color:var(--navy);margin:1rem 0 0;font-style:italic}
+.interviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem;margin-top:1.8rem}
+.interviews ul{padding-left:1.2rem;color:var(--muted);display:grid;gap:.4rem}
+.interviews img{width:100%;border-radius:12px;margin-top:1.2rem;border:1px solid var(--line)}
+.learn{margin-top:2rem;padding:1.6rem 1.8rem;border-radius:18px;background:var(--navy)}
+.learn h3,.learn p{color:var(--white)}
+.learn p{color:#d6e6fb}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.8rem;margin-top:1.8rem}
 video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9;box-shadow:0 20px 45px rgba(11,36,71,.2)}
 figcaption{font-weight:700;margin-top:.8rem;color:var(--navy)}
@@ -166,10 +172,33 @@ footer p{margin:.4rem auto 0}
 
 <section class="alt" id="validacion">
   <div class="wrap">
-    <h2>Lo que nos dijeron los estudiantes</h2>
-    <div class="grid">
-      <article class="card"><h3>Entrevista 1 · Ingeniería de Software</h3><p>Se le acumula el trabajo y no usa ninguna app: las que probó tienen anuncios y no exportan.</p><blockquote>Si pudiera hacer una competición con mis amigos a ver quién ha estudiado más y quién tiene más racha, puede.</blockquote></article>
-      <article class="card"><h3>Entrevista 2 · Doble grado Matemática Computacional e Ingeniería del Software</h3><p>Usa Google Calendar y echa en falta algo pensado para lo académico.</p><blockquote>Me cansa que no esté tan enfocado a tareas académicas como me gustaría.</blockquote></article>
+    <h2>Así fueron las entrevistas</h2>
+    <p>Hablamos por chat con dos estudiantes reales de Ingeniería del Software. Les preguntamos cómo llevan las entregas, qué usan hoy y qué les haría usar una app a diario.</p>
+    <div class="interviews">
+      <article class="card">
+        <h3>Entrevista 1 · Ingeniería de Software, mención en Ciberseguridad</h3>
+        <ul>
+          <li>No usa ninguna app: las que probó tienen anuncios, microtransacciones y no exportan calendarios.</li>
+          <li>Su última tarea se le acumuló por organizarse mal.</li>
+          <li>Le motivaría una app sin anuncios con rachas y competición con amigos, y quiere probar el prototipo.</li>
+        </ul>
+        <blockquote>Si pudiera hacer una competición con mis amigos a ver quién ha estudiado más y quién tiene más racha, puede.</blockquote>
+        <img src="assets/img/entrevista-1.jpg" alt="Captura de la conversación de la entrevista 1" loading="lazy">
+      </article>
+      <article class="card">
+        <h3>Entrevista 2 · Doble grado Matemática Computacional e Ingeniería del Software</h3>
+        <ul>
+          <li>Usa Google Calendar; antes usaba agenda física.</li>
+          <li>Este curso va más apurado, pero siempre entrega a tiempo.</li>
+          <li>Usaría sobre todo un cronómetro con fecha límite para enfocarse y ser más eficiente.</li>
+        </ul>
+        <blockquote>Me cansa que no esté tan enfocado a tareas académicas como me gustaría.</blockquote>
+        <img src="assets/img/entrevista-2.jpg" alt="Captura de la conversación de la entrevista 2" loading="lazy">
+      </article>
+    </div>
+    <div class="learn">
+      <h3>Lo que aprendimos</h3>
+      <p>Piden lo mismo: sin anuncios ni microtransacciones, algo pensado para lo académico, rachas con amigos y un cronómetro con fecha límite. Eso es lo que construimos en LUDO.</p>
     </div>
   </div>
 </section>
