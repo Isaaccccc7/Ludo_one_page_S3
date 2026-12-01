@@ -74,6 +74,7 @@ blockquote{border-left:4px solid var(--teal);padding:.2rem 0 .2rem 1.1rem;font-w
 .learn h3,.learn p{color:var(--white)}
 .learn p{color:#d6e6fb}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.8rem;margin-top:1.8rem}
+.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;box-shadow:0 20px 45px rgba(11,36,71,.2)}
 video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9;box-shadow:0 20px 45px rgba(11,36,71,.2)}
 figcaption{font-weight:700;margin-top:.8rem;color:var(--navy)}
 .try{background:linear-gradient(160deg,var(--deep),var(--navy));color:var(--white)}
@@ -207,6 +208,10 @@ footer p{margin:.4rem auto 0}
   <div class="wrap">
     <h2>LUDO en vídeo</h2>
     <div class="videos">
+      <figure>
+        <iframe src="https://www.youtube-nocookie.com/embed/7Owy44O8wd0" title="Presentación de LUDO en clase" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>Presentación en clase</figcaption>
+      </figure>
       <figure>
         <video controls preload="metadata" poster="assets/img/poster-video-1.jpg"><source src="assets/video/ludo-video.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
         <figcaption>Su historia en un minuto</figcaption>
