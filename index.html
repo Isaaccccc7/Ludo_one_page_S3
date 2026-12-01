@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUDO · Organiza tus tareas, libera tu tiempo</title>
+<meta name="description" content="LUDO, gestor de tareas para estudiantes. Organiza tus tareas, libera tu tiempo.">
+<link rel="icon" href="assets/img/ludo-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10294a;--blue:#1769d1;--teal:#14b8a6;--mint:#e6f7f4;--sky:#eef5fd;--ink:#1c2b3f;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.6 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--white)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+h1,h2,h3{font-weight:800;line-height:1.15;color:var(--navy)}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:1rem}
+h3{font-size:1.15rem;margin-bottom:.4rem}
+p{max-width:62ch}
+.alt{background:var(--sky)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dbe6f3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;color:var(--navy);text-decoration:none;font-size:1.3rem}
+.brand img{height:34px}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:var(--white);font-weight:800;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;transition:background .2s}
+.btn:hover{background:var(--navy)}
+.btn.teal{background:var(--teal);color:var(--navy)}
+.btn.teal:hover{background:var(--navy);color:var(--white)}
+.hero{background:linear-gradient(135deg,var(--sky),var(--mint));padding:5rem 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(3rem,9vw,5.5rem);letter-spacing:-.03em}
+.hero p.lead{font-size:1.35rem;margin:1rem 0 1.8rem;color:var(--navy);font-weight:600}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero img{width:100%;border-radius:1.5rem;box-shadow:0 18px 50px rgba(16,41,74,.18)}
+.stat{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.stat b{font-size:clamp(4rem,12vw,7rem);font-weight:800;color:var(--blue);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.8rem}
+.card{background:var(--white);border-radius:1rem;padding:1.4rem;border:1px solid #d6e3f2}
+.card.hl{border-color:#e4506b;background:#fff1f3}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1.8rem}
+.steps li{counter-increment:s;background:var(--white);border-radius:1rem;padding:1.4rem;border-top:5px solid var(--teal)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--teal);color:var(--navy);font-weight:800;margin-bottom:.7rem}
+table{border-collapse:collapse;width:100%;margin-top:1.5rem;background:var(--white);border-radius:1rem;overflow:hidden}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid #dbe6f3}
+th{background:var(--navy);color:var(--white)}
+td:nth-child(n+2),th:nth-child(n+2){text-align:center}
+.tablewrap{overflow-x:auto}
+blockquote{border-left:5px solid var(--teal);padding:.2rem 0 .2rem 1.2rem;font-weight:600;color:var(--navy);margin:.8rem 0}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:1.8rem}
+video{width:100%;border-radius:1rem;background:#000;aspect-ratio:16/9}
+figcaption{font-weight:600;margin-top:.5rem;color:var(--navy)}
+.try{background:var(--navy);color:var(--white)}
+.try h2{color:var(--white)}
+.try .wrap{display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:center}
+.try img.qr{width:220px;background:var(--white);padding:.8rem;border-radius:1rem}
+.try .demo{display:flex;gap:2rem;align-items:center;margin-top:2rem}
+.try .demo img{width:150px;border-radius:1rem}
+.ia{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.8rem}
+.ia li{background:var(--white);border-radius:1rem;padding:1.4rem;border-left:5px solid var(--blue)}
+.team img{width:100%;max-width:760px;border-radius:1.2rem;margin-top:1.5rem}
+footer{background:var(--navy);color:var(--white);text-align:center;padding:2.5rem 1rem}
+footer b{font-size:1.4rem}
+@media(max-width:760px){.hero .wrap,.try .wrap{grid-template-columns:1fr}.try .demo{flex-direction:column;align-items:flex-start}nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/img/ludo-simbolo.png" alt="">LUDO</a>
+    <nav aria-label="Principal">
+      <a href="#problema">Problema</a><a href="#solucion">Solución</a><a href="#validacion">Validación</a><a href="#videos">Vídeos</a><a href="#probar">Probar</a><a href="#ia">IAs</a>
+    </nav>
+    <a class="btn teal" href="https://qr.link/6P0geC" target="_blank" rel="noopener">Probar la app</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>LUDO</h1>
+      <p class="lead">Organiza tus tareas, libera tu tiempo.</p>
+      <div class="cta">
+        <a class="btn" href="https://qr.link/6P0geC" target="_blank" rel="noopener">Probar la app</a>
+        <a class="btn teal" href="#videos">Ver los vídeos</a>
+      </div>
+    </div>
+    <img src="assets/img/demo-app.jpg" alt="Pantalla de la web app de LUDO con cronómetro y lista de tareas">
+  </div>
+</section>
+
+<section id="problema">
+  <div class="wrap">
+    <h2>Casi 1 de cada 2 universitarios pospone sus tareas</h2>
+    <div class="stat">
+      <b>47 %</b>
+      <p>de los estudiantes retrasan tareas académicas (Nieto-Fernández et al., 2024). Con los exámenes de enero a pocas semanas, abandonan el gimnasio, los hobbies y sus rutinas.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>Se juntan las entregas</h3><p>Varias entregas caen en una misma semana.</p></article>
+      <article class="card hl"><h3>Pospone las tareas</h3><p>Lo deja todo para el último momento. Es el momento clave.</p></article>
+      <article class="card"><h3>No llega a todo</h3><p>No le da tiempo a completarlas todas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="clientes">
+  <div class="wrap">
+    <h2>Usuario y comprador</h2>
+    <div class="grid">
+      <article class="card"><h3>Isaac, 20 años · usuario</h3><p>Estudiante de Ingeniería. Tiene tiempo para hacer de todo, pero lo pierde por organizarse mal.</p></article>
+      <article class="card"><h3>Guillermo, 20 años · comprador</h3><p>Estudiante de Ingeniería. Intenta compaginar estudios, gimnasio, vida personal y hobbies.</p><blockquote>Empieza motivado, pero cuando llegan los exámenes abandona sus hobbies y hábitos.</blockquote></article>
+    </div>
+  </div>
+</section>
+
+<section id="solucion">
+  <div class="wrap">
+    <h2>¿Qué solución ofrecemos?</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Característica</th><th>Otras apps</th><th>LUDO</th></tr></thead>
+        <tbody>
+          <tr><td>Recopilación excesiva de datos</td><td><span aria-label="Sí">✔</span></td><td><span aria-label="No">✘</span></td></tr>
+          <tr><td>Integraciones personalizadas</td><td><span aria-label="No">✘</span></td><td><span aria-label="Sí">✔</span></td></tr>
+          <tr><td>Rachas</td><td><span aria-label="No">✘</span></td><td><span aria-label="Sí">✔</span></td></tr>
+          <tr><td>Cronómetro incorporado</td><td><span aria-label="No">✘</span></td><td><span aria-label="Sí">✔</span></td></tr>
+          <tr><td>Niveles, ranking y recompensas</td><td><span aria-label="No">✘</span></td><td><span aria-label="Sí">✔</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:3rem">¿Cómo ayuda LUDO?</h2>
+    <ol class="steps">
+      <li><h3>Apunta sus entregas</h3><p>LUDO elige la tarea de hoy.</p></li>
+      <li><h3>Activa el cronómetro</h3><p>La acaba sin posponer.</p></li>
+      <li><h3>Suma un día a su racha</h3><p>Su grupo lo ve.</p></li>
+    </ol>
+    <p style="margin-top:1.5rem"><b>66 días:</b> un hábito tarda de media 66 días en consolidarse (UCL, 2010).</p>
+  </div>
+</section>
+
+<section class="alt" id="validacion">
+  <div class="wrap">
+    <h2>Lo que nos dijeron los estudiantes</h2>
+    <div class="grid">
+      <article class="card"><h3>Entrevista 1 · Ingeniería de Software</h3><p>Se le acumula el trabajo y no usa ninguna app: las que probó tienen anuncios y no exportan.</p><blockquote>Si pudiera hacer una competición con mis amigos a ver quién ha estudiado más y quién tiene más racha, puede.</blockquote></article>
+      <article class="card"><h3>Entrevista 2 · Doble grado Matemática Computacional e Ingeniería del Software</h3><p>Usa Google Calendar y echa en falta algo pensado para lo académico.</p><blockquote>Me cansa que no esté tan enfocado a tareas académicas como me gustaría.</blockquote></article>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>LUDO en vídeo</h2>
+    <div class="videos">
+      <figure>
+        <video controls preload="metadata" poster="assets/img/poster-video-1.jpg"><source src="assets/video/ludo-video.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+        <figcaption>Su historia en un minuto</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata"><source src="assets/video/ludo-demo.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+        <figcaption>Demo de la web app</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="probar">
+  <div class="wrap">
+    <div>
+      <h2>Prueba la demo</h2>
+      <p>Escanea el código con el móvil o abre la app desde el botón. Incluye tareas, tarea del día, racha y grupo, sin backend.</p>
+      <p style="margin-top:1.5rem"><a class="btn teal" href="https://qr.link/6P0geC" target="_blank" rel="noopener">Abrir la app</a></p>
+    </div>
+    <img class="qr" src="assets/img/qr-ludo.png" alt="Código QR para abrir la demo de LUDO">
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <h2>IAs que hemos utilizado</h2>
+    <ul class="ia">
+      <li><h3>Claude</h3><p>Apoyo en el desarrollo del proyecto.</p></li>
+      <li><h3>Claude con skills de edición y guion</h3><p>Guion y edición del vídeo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt team">
+  <div class="wrap">
+    <h2>Quiénes somos</h2>
+    <p>Organízate. Diviértete. Avanza.</p>
+    <img src="assets/img/equipo.jpg" alt="Foto del equipo de LUDO" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer><b>LUDO</b><p style="margin:.3rem auto 0">Organízate. Diviértete. Avanza.</p></footer>
+</body>
+</html>
